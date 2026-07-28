@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio - Ahmad Yuda Prahasta</title>
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* Reset & Global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* Kartu Portofolio */
+        .portfolio-card {
+            max-width: 950px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -8px rgba(0, 20, 30, 0.25);
+            overflow: hidden;
+            transition: transform 0.25s ease;
+            padding: 2rem 2.5rem 2.5rem 2.5rem;
+            position: relative;
+        }
+
+        .portfolio-card:hover {
+            transform: scale(1.003);
+        }
+
+        /* Header: foto + nama */
+        .profile-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px dashed #d0e0ea;
+            padding-bottom: 2rem;
+        }
+
+        .profile-picture {
+            flex-shrink: 0;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #ffffff;
+            box-shadow: 0 12px 28px -8px rgba(0, 70, 100, 0.25);
+            background-color: #d9e6f0;
+            transition: all 0.2s;
+        }
+
+        .profile-picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-title {
+            flex: 1;
+        }
+
+        .profile-title h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #0b2b3d;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .profile-title .subhead {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #2f5c74;
+            margin-top: 0.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem 1.2rem;
+        }
+
+        .profile-title .subhead i {
+            color: #1c6f92;
+            width: 1.4rem;
+        }
+
+        /* Grid info */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 2fr;
+            gap: 1.8rem 2.5rem;
+            margin: 1.8rem 0 1.8rem 0;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .info-item .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #5f7f92;
+            font-weight: 600;
+        }
+
+        .info-item .value {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #0b2b3d;
+            word-break: break-word;
+        }
+
+        .info-item .value i {
+            width: 1.6rem;
+            color: #1c6f92;
+            font-size: 1rem;
+        }
+
+        .info-item .value a {
+            color: #0b2b3d;
+            text-decoration: none;
+            border-bottom: 1px dotted #b6d2e3;
+        }
+
+        .info-item .value a:hover {
+            color: #005f7a;
+            border-bottom: 2px solid #005f7a;
+        }
+
+        /* Keahlian (badge) */
+        .skills-section {
+            margin: 1.8rem 0 2rem 0;
+        }
+
+        .skills-section .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #2f5c74;
+            margin-bottom: 0.8rem;
+            border-left: 6px solid #1c6f92;
+            padding-left: 0.8rem;
+        }
+
+        .skills-badge {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1rem;
+        }
+
+        .skills-badge span {
+            background: #e1edf5;
+            color: #0b2b3d;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 4px 8px rgba(0, 30, 50, 0.04);
+            border: 1px solid #c2dae9;
+        }
+
+        .skills-badge span i {
+            margin-right: 6px;
+            color: #1c6f92;
+        }
+
+        /* Pengalaman */
+        .experience-section {
+            margin: 1.8rem 0 1rem 0;
+            background: #f4faff;
+            border-radius: 28px;
+            padding: 1.5rem 2rem;
+            border: 1px solid #dae9f2;
+        }
+
+        .experience-section .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #2f5c74;
+            margin-bottom: 0.3rem;
+            border-left: 6px solid #1c6f92;
+            padding-left: 0.8rem;
+        }
+
+        .experience-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .experience-item .badge-non {
+            background: #cfdce6;
+            color: #1b3d4f;
+            font-weight: 600;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+        }
+
+        .experience-item p {
+            font-size: 1.05rem;
+            color: #1c3f53;
+            font-weight: 450;
+        }
+
+        .experience-item i {
+            color: #2e748f;
+            font-size: 1.2rem;
+        }
+
+        /* Footer sosial */
+        .social-footer {
+            margin-top: 2.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px dashed #d0e0ea;
+            padding-top: 1.8rem;
+            gap: 1rem 1.5rem;
+        }
+
+        .social-footer .social-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-footer .social-links a {
+            color: #1f5068;
+            font-size: 1.5rem;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            text-decoration: none;
+        }
+
+        .social-footer .social-links a:hover {
+            color: #0077a3;
+            transform: scale(1.05);
+        }
+
+        .social-footer .social-links a span {
+            font-size: 0.9rem;
+            font-weight: 450;
+        }
+
+        .social-footer .cta-email {
+            background: #0b2b3d;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: 0.2s;
+            box-shadow: 0 6px 14px rgba(0, 40, 60, 0.2);
+        }
+
+        .social-footer .cta-email:hover {
+            background: #1a4b62;
+            transform: translateY(-2px);
+        }
+
+        /* Responsif */
+        @media (max-width: 700px) {
+            .portfolio-card {
+                padding: 1.5rem;
+            }
+            .profile-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 1rem;
+            }
+            .profile-title h1 {
+                font-size: 2rem;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            .profile-picture {
+                width: 120px;
+                height: 120px;
+            }
+            .social-footer {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .social-footer .social-links {
+                justify-content: center;
+            }
+            .social-footer .cta-email {
+                justify-content: center;
+            }
+            .experience-section {
+                padding: 1.2rem;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .profile-title h1 {
+                font-size: 1.6rem;
+            }
+            .skills-badge span {
+                padding: 0.4rem 0.9rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="portfolio-card">
+
+    <!-- HEADER : Foto + Nama -->
+    <div class="profile-header">
+        <div class="profile-picture">
+            <!-- Foto dari link yang diberikan -->
+            <img src="https://ibb.co.com/tMTDwgws" alt="Foto Ahmad Yuda Prahasta" />
+        </div>
+        <div class="profile-title">
+            <h1>Ahmad Yuda Prahasta</h1>
+            <div class="subhead">
+                <span><i class="fas fa-briefcase"></i> Fresh Graduate · Siap Berkarya</span>
+                <span><i class="fas fa-location-dot"></i> Indonesia</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- INFO KONTAK & DATA DIRI -->
+    <div class="info-grid">
+        <div class="info-item">
+            <span class="label"><i class="fas fa-envelope" style="margin-right:6px;"></i> Email</span>
+            <span class="value"><a href="mailto:yudaprahasta98@gmail.com">yudaprahasta98@gmail.com</a></span>
+        </div>
+        <div class="info-item">
+            <span class="label"><i class="fas fa-phone-alt" style="margin-right:6px;"></i> WhatsApp</span>
+            <span class="value"><a href="https://wa.me/6289514870891" target="_blank">0895-1487-0891</a></span>
+        </div>
+        <div class="info-item">
+            <span class="label"><i class="fab fa-instagram" style="margin-right:6px;"></i> Instagram</span>
+            <span class="value"><a href="https://instagram.com/yudaprahasta58" target="_blank">@yudaprahasta58</a></span>
+        </div>
+        <div class="info-item">
+            <span class="label"><i class="fab fa-tiktok" style="margin-right:6px;"></i> TikTok</span>
+            <span class="value"><a href="https://tiktok.com/@yudaprahasta58" target="_blank">@yudaprahasta58</a></span>
+        </div>
+        <div class="info-item" style="grid-column: 1 / -1;">
+            <span class="label"><i class="fas fa-heart" style="margin-right:6px;"></i> Hobi</span>
+            <span class="value"><i class="fas fa-futbol"></i> Football · Futsal</span>
+        </div>
+    </div>
+
+    <!-- KEAHLIAN -->
+    <div class="skills-section">
+        <div class="section-title"><i class="fas fa-star" style="margin-right:8px;"></i> Keahlian</div>
+        <div class="skills-badge">
+            <span><i class="fas fa-file-word"></i> Microsoft Word</span>
+            <span><i class="fas fa-file-excel"></i> Microsoft Excel</span>
+            <span><i class="fas fa-file-powerpoint"></i> Microsoft PowerPoint</span>
+            <span><i class="fas fa-laptop"></i> Microsoft Office (Paket)</span>
+        </div>
+        <!-- Catatan: karena di input "Microsoft office" diulang 2x, saya tetap tampilkan sebagai paket lengkap -->
+    </div>
+
+    <!-- PENGALAMAN (Tidak memiliki pengalaman) -->
+    <div class="experience-section">
+        <div class="section-title"><i class="fas fa-clock" style="margin-right:8px;"></i> Pengalaman Kerja</div>
+        <div class="experience-item">
+            <span class="badge-non"><i class="fas fa-circle-info"></i> Saat ini</span>
+            <p><i class="fas fa-user-graduate"></i> <strong>Belum memiliki pengalaman formal</strong> — tetapi siap belajar, beradaptasi, dan berkontribusi dengan antusiasme tinggi.</p>
+        </div>
+        <div style="margin-top: 0.5rem; font-size:0.95rem; color:#2a5d74; background: #e5f0f7; padding: 0.3rem 1rem; border-radius: 40px; display:inline-block;">
+            <i class="fas fa-arrow-right"></i> Fresh graduate dengan semangat berkembang
+        </div>
+    </div>
+
+    <!-- SOSIAL & CTA -->
+    <div class="social-footer">
+        <div class="social-links">
+            <a href="https://wa.me/6289514870891" target="_blank" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp"></i> <span>WhatsApp</span>
+            </a>
+            <a href="https://instagram.com/yudaprahasta58" target="_blank" aria-label="Instagram">
+                <i class="fab fa-instagram"></i> <span>Instagram</span>
+            </a>
+            <a href="https://tiktok.com/@yudaprahasta58" target="_blank" aria-label="TikTok">
+                <i class="fab fa-tiktok"></i> <span>TikTok</span>
+            </a>
+        </div>
+        <a href="mailto:yudaprahasta98@gmail.com" class="cta-email">
+            <i class="fas fa-paper-plane"></i> Hubungi via Email
+        </a>
+    </div>
+
+    <!-- footer kecil -->
+    <div style="margin-top: 1.8rem; font-size:0.75rem; color:#608296; text-align:center; border-top:1px solid #ddebf3; padding-top:1.2rem;">
+        <i class="fas fa-futbol" style="margin-right:6px;"></i> Ahmad Yuda Prahasta · Portofolio 2026
+    </div>
+
+</div>
+
+</body>
+</html>
